@@ -10,7 +10,8 @@ Este projeto demonstra a aplicação prática de **Engenharia de Dados**, **Clou
 
 O sistema utiliza uma arquitetura desacoplada e orientada a eventos para garantir alta disponibilidade e escalabilidade.
 
-```mermaid
+```
+
 graph LR
     Antena[Antena 5G] -->|POST /telemetry| API[Telemetry API :8080]
     API -->|1. Enfileira| SQS[AWS SQS Queue]
