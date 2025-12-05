@@ -1,0 +1,8 @@
+target/
+.mvn/wrapper/
+.idea/
+.localstack/
+.vscode/
+*.log
+.DS_Store
+.localstack/

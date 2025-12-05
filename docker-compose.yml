@@ -1,0 +1,48 @@
+services:
+  # ----------------------------------------------------------------
+  # 1. Simulação AWS (LocalStack) - Turbinado para Telecom
+  # ----------------------------------------------------------------
+  localstack:
+    image: localstack/localstack
+    container_name: sentinel-localstack
+    ports:
+      - "4566:4566"            # Gateway único para S3, SQS, SNS, EC2
+      - "4510-4559:4510-4559"
+    environment:
+      # Habilitamos serviços extras: S3 (Arquivos), EC2 (Máquinas), CloudWatch (Métricas)
+      - SERVICES=sqs,sns,s3,ec2,cloudwatch
+      - DEBUG=1
+      - AWS_DEFAULT_REGION=us-east-1
+      # Garante que os dados não sumam ao reiniciar (opcional)
+      - PERSISTENCE=1
+    volumes:
+      - "./.localstack:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+  # ----------------------------------------------------------------
+  # 2. Banco de Dados (PostgreSQL) - Metadados das Antenas
+  # ----------------------------------------------------------------
+  postgres:
+    image: postgres:15-alpine
+    container_name: sentinel-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: fateczl
+      POSTGRES_DB: sentinel_db
+      # Libera conexão externa (importante para não dar erro de pg_hba.conf)
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5433:5433"
+
+  # ----------------------------------------------------------------
+  # 3. Cache (Redis) - Configurações de Antenas em Tempo Real
+  # ----------------------------------------------------------------
+  redis:
+    image: redis:alpine
+    container_name: sentinel-redis
+    ports:
+      - "6379:6379"
+
+# Definição de Volumes
+volumes:
+  postgres_data:
