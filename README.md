@@ -17,7 +17,7 @@ graph LR
     
     SQS -->|2. Consome| Worker[Network Analyzer Worker :8081]
     
-    subgraph AWS Cloud [Simulado com LocalStack]
+    subgraph AWS_Cloud ["AWS Cloud (Simulado com LocalStack)"]
         S3[AWS S3 (Data Lake)]
         SNS[AWS SNS (Alertas)]
         EC2[AWS EC2 (Infraestrutura)]
@@ -27,7 +27,9 @@ graph LR
     Worker -->|4. Detecta Falha| Worker
     Worker -->|5. Notifica| SNS
     Worker -->|6. Reinicia (Self-Healing)| EC2
-```
+    
+ ```
+
 🧩 Componentes
 telemetry-api (Ingestão): API de alta performance que recebe dados de sensores. Sua única responsabilidade é validar e enfileirar, garantindo baixo tempo de resposta.
 
